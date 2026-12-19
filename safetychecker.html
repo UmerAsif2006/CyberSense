@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safety Checker - CyberSense</title>
+  <link rel="stylesheet" href="safetychecker.css">
+  <link rel="stylesheet"href="common.css">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+</head>
+<body>
+
+        <header>
+            <nav>
+            <div class="brand"style="color:#342A5C;">
+              <img src="favicon.svg" alt="CyberSense logo" class="logo">
+                <b>CyberSense</b>
+            </div> 
+            <ul id="list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#Categories">Categories</a></li>
+                <li><a href="safetychecker.html">Safety Checker</a></li>
+                <li><a href="#Learning Zone">Learning Zone</a></li>
+                <li><a href="#Report">Report</a></li>
+            </ul>
+            <button id="loginbutton"><a href="login.html">Login/Signup</a></button>
+            </nav>
+        </header>
+
+
+  <main class="page">
+    <h1>Safety Checker</h1>
+    <p class="subtitle">Pick a fictional message, answer the red-flag questions, then see the warning signs and advice.</p>
+
+    <div class="layout">
+
+      <!-- LEFT: steps 1 and 2 -->
+      <section class="card" aria-labelledby="step1">
+        <h2 class="step-title" id="step1"><span class="badge">1</span> Choose a message</h2>
+        <div id="message-list" class="message-list" role="radiogroup" aria-labelledby="step1"></div>
+
+        <h2 class="step-title" id="step2"><span class="badge">2</span> Answer the red-flag questions</h2>
+        <div id="question-list" class="question-list"></div>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <button id="check-btn" class="btn-check" type="button">
+          Check message
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </section>
+
+      <!-- RIGHT: step 3 -->
+      <section class="card" aria-labelledby="step3">
+        <h2 class="step-title" id="step3"><span class="badge">3</span> Result</h2>
+        <div id="result" aria-live="polite">
+          <p class="placeholder">Your result will appear here after you press <strong>Check message</strong>.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+<footer>
+        <div>CyberSense -Application of ICT Lab (CS1B1L).Educational demon:no real accounts,scans or reports</div>
+    </footer>
+
+  <!-- data.js must load first so script.js can use QUESTIONS and MESSAGES -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
