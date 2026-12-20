@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="categories.css">
+    <link rel="stylesheet" href="report.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="brand" style="color:#342A5C;">
+                <img src="favicon.svg" alt="CyberSense logo" class="logo">
+                <b>CyberSense</b>
+            </div>
+            <ul id="list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="safetychecker.html">Safety Checker</a></li>
+                <li><a href="#Learning Zone">Learning Zone</a></li>
+                <li><a href="report.html">Report</a></li>
+            </ul>
+            <button id="loginbutton"><a href="login.html">Login/Signup</a></button>
+        </nav>
+    </header>
+    <main>
+    <h1>Report & Awareness</h1>
+    <p>Learn the common warning signs, then practice how reporting works. Nothing you type is ever sent.</p>
+    <div class="report-layout">
+        <div class="box">
+            <h2>Common scam warning signs</h2>
+            <div class="sign">
+                <span class="sign-icon">⏰</span>
+                <div><b>Urgent deadlines</b><p>Messages that say you must act in minutes or lose something.</p></div>
+            </div>
+            <div class="sign">
+                <span class="sign-icon">🔑</span>
+                <div><b>Requests for passwords or codes</b><p>Real organisations never ask for your password or OTP.</p></div>
+            </div>
+            <div class="sign">
+                <span class="sign-icon">🎁</span>
+                <div><b>Too-good-to-be-true offers</b><p>Free prizes, easy money or jobs that need no experience.</p></div>
+            </div>
+            <div class="sign">
+                <span class="sign-icon">🔗</span>
+                <div><b>Unknown senders and odd links</b><p>Addresses that look almost right but are slightly different.</p></div>
+            </div>
+            <div class="sign">
+                <span class="sign-icon">✉️</span>
+                <div><b>Spelling mistakes and odd greetings</b><p>Careless writing or a message that does not use your name.</p></div>
+            </div>
+            <div class="sign">
+                <span class="sign-icon">💳</span>
+                <div><b>Pressure to pay in strange ways</b><p>Gift cards, wire transfers or fees to unlock something.</p></div>
+            </div>
+        </div>
+        <div>
+            <div class="box">
+                <div class="title-row">
+                    <h2>Practice reporting form</h2>
+                    <span class="badge">Practice only</span>
+                </div>
+                <p class="note">This is a simulation. No complaint is sent to anyone.</p>
+                <form id="report-form">
+                    <label>Type of scam</label>
+                    <select id="scam-type">
+                        <option value="">Choose one</option>
+                        <option>Phishing email or message</option>
+                        <option>Fake prize or giveaway</option>
+                        <option>Fake job or internship</option>
+                        <option>Password or OTP request</option>
+                    </select>
+                    <label>Where did you see it?</label>
+                    <select id="where">
+                        <option value="">Choose one</option>
+                        <option>Email</option>
+                        <option>SMS or WhatsApp</option>
+                        <option>Social media</option>
+                        <option>Website</option>
+                    </select>
+                    <label>What happened?</label>
+                    <textarea id="what" rows="4" placeholder="Describe what the message said"></textarea>
+                    <label class="check"><input type="checkbox" id="agree"> I understand this is only a practice report</label>
+                    <p id="error"></p>
+                    <button type="submit" class="submit-btn">Submit practice report</button>
+                </form>
+            </div>
+            <div id="thanks">
+                <div class="thanks-row">
+                    <div class="tick">✓</div>
+                    <div>
+                        <b>Thank you, practice report complete!</b>
+                        <p>Nothing was sent. In real life, tell your university IT desk and the official authority, and never reply to the scammer.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </main>
+    <footer>
+        <div>CyberSense - Applications of ICT Lab (CS181L). Educational demo : no real accounts, scans or reports.</div>
+    </footer>
+    <script>
+        const form = document.getElementById("report-form");
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const type = document.getElementById("scam-type").value;
+            const where = document.getElementById("where").value;
+            const what = document.getElementById("what").value;
+            const agree = document.getElementById("agree").checked;
+            if (type === "" || where === "" || what === "" || agree === false) {
+                document.getElementById("error").textContent = "Please fill in all fields and tick the box.";
+                document.getElementById("thanks").style.display = "none";
+            } else {
+                document.getElementById("error").textContent = "";
+                document.getElementById("thanks").style.display = "block";
+            }
+        });
+    </script>
+</body>
+</html>

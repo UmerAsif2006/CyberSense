@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topic Detail</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="categories.css">
+    <link rel="stylesheet" href="top.css">
+</head>
+<body>
+    <header>
+        <nav>
+        <div class="brand"style="color:#342A5C;">
+            <img src="favicon.svg" alt="CyberSense logo" class="logo">
+            <b>CyberSense</b>
+        </div> 
+            <ul id="list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="safetychecker.html">Safety Checker</a></li>
+                <li><a href="#Learning Zone">Learning Zone</a></li>
+                <li><a href="report.html">Report</a></li>
+            </ul>
+            <button id="loginbutton"><a href="login.html">Login/Signup</a></button>
+        </nav>
+    </header>
+    <main>
+        <h1 id="topic-title">Topic</h1>
+        <div id="topic-box">
+            <h3>Overview</h3>
+            <p id="topic-overview"></p>
+            <h3>Tips</h3>
+            <ul id="topic-tips"></ul>
+            <h3>Example</h3>
+            <p id="topic-example"></p>
+        </div>
+        <a class="back" href="categories.html">Back to Categories</a>
+    </main>
+    <footer>
+        <div>CyberSense - Applications of ICT Lab (CS181L). Educational demo : no real accounts, scans or reports.</div>
+    </footer>
+    <script src="data.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+        let topic = null;
+        CATEGORIES.forEach(function (cat) {
+        if (cat.id === id) {
+            topic = cat;
+        }
+        });
+        if (topic === null) {
+            document.getElementById("topic-title").textContent = "Topic not found";
+            document.getElementById("topic-box").style.display = "none";
+        } else {
+            document.getElementById("topic-title").textContent = topic.title;
+            document.getElementById("topic-overview").textContent = topic.overview;
+            document.getElementById("topic-example").textContent = topic.example;
+            topic.tips.forEach(function (tip) {
+            const li = document.createElement("li");
+            li.textContent = tip;
+            document.getElementById("topic-tips").appendChild(li);
+        });
+        }
+    </script>
+</body>
+</html>
