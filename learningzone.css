@@ -1,0 +1,544 @@
+/* ============================================================================
+   learningzone.css  -  Styles for Person C's Learning Zone Page
+   Uses the exact color palette from CyberSense_Color_Palette.pdf
+   ============================================================================ */
+
+:root {
+  --bg: #F8F5FE;         /* Main page background */
+  --surface: #FFFFFF;    /* Cards, nav, footer */
+  --ink: #342A5C;        /* Headings and main text */
+  --muted: #6D6490;      /* Subtitles and descriptions */
+  --primary: #7C5FD3;    /* Buttons, active tab, progress bar fill */
+  --deep: #5A3FAE;       /* Small labels and text on lilac tint */
+  --tint: #EEE7FD;       /* Badges, feedback box, bar tracks */
+  --border: #E7DEFA;     /* Card, chip, and option outlines */
+  --accent: #BFAEF0;     /* Soft accent border */
+  --risk: #C8402F;       /* Wrong answer text */
+  --risk-tint: #FDECEA;  /* Wrong answer background */
+}
+
+/* Keep box sizing easy to predict */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Highlight the active navbar link */
+#list a.active-nav {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Override common.css footer top margin so layout stays balanced */
+footer {
+  margin-top: 60px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: left;
+  padding: 16px 48px;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Page Wrapper ---------- */
+.lz-page {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 36px 28px 20px;
+}
+
+.lz-heading h1 {
+  margin: 0 0 8px;
+  font-size: 2.3rem;
+  color: var(--ink);
+}
+
+.lz-subtitle {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Screen-reader only label helper */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* ---------- Quiz Topic Tabs ---------- */
+.quiz-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.tab-btn:hover {
+  border-color: var(--primary);
+}
+
+.tab-btn.active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--surface);
+}
+
+/* ---------- Two-Column Layout ---------- */
+.lz-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Shared white card style */
+.lz-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 6px 22px rgba(80, 56, 160, 0.06);
+}
+
+/* ---------- Main Quiz Card ---------- */
+.quiz-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.quiz-counter {
+  color: var(--deep);
+}
+
+.quiz-score {
+  color: var(--ink);
+}
+
+/* Progress bar along top of quiz card */
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background-color: var(--tint);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--primary);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.question-text {
+  margin: 0 0 20px;
+  font-size: 1.32rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* Answer option buttons */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background-color: #FAF8FF;
+}
+
+.option-btn:disabled {
+  cursor: default;
+}
+
+.option-letter {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background-color: var(--tint);
+  color: var(--deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.option-label {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.option-mark {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Correct choice style */
+.option-btn.correct {
+  border-color: var(--primary);
+  background-color: var(--tint);
+}
+
+.option-btn.correct .option-letter {
+  background-color: var(--primary);
+  color: var(--surface);
+}
+
+.option-btn.correct .option-mark {
+  color: var(--deep);
+}
+
+/* Wrong choice style */
+.option-btn.wrong {
+  border-color: var(--risk);
+  background-color: var(--risk-tint);
+}
+
+.option-btn.wrong .option-letter {
+  background-color: var(--risk);
+  color: var(--surface);
+}
+
+.option-btn.wrong .option-mark {
+  color: var(--risk);
+}
+
+/* Instant feedback box */
+.feedback-box {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.feedback-box.correct {
+  background-color: var(--tint);
+  color: var(--deep);
+}
+
+.feedback-box.wrong {
+  background-color: var(--risk-tint);
+  color: var(--risk);
+}
+
+/* Next / Finish / Retry button row */
+.quiz-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-primary {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--primary);
+  color: var(--surface);
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--deep);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* End-of-quiz summary screen */
+.quiz-summary {
+  text-align: center;
+  padding: 18px 8px;
+}
+
+.summary-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--tint);
+  color: var(--deep);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.quiz-summary h2 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  color: var(--ink);
+}
+
+.quiz-summary p {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ---------- Right Sidebar ---------- */
+.lz-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.progress-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+/* Overall session score display */
+.overall-score {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.big-num {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 0.98rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.section-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--deep);
+  margin-bottom: 12px;
+}
+
+/* Saved score progress bars */
+.saved-score-item {
+  margin-bottom: 14px;
+}
+
+.saved-score-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.saved-score-value {
+  font-weight: 700;
+}
+
+.bar-track {
+  width: 100%;
+  height: 7px;
+  background-color: var(--tint);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background-color: var(--primary);
+  border-radius: 999px;
+}
+
+.info-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: var(--tint);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.info-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--deep);
+  color: var(--deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex: none;
+}
+
+.btn-reset {
+  margin-top: 12px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.btn-reset:hover {
+  color: var(--risk);
+}
+
+/* Quick True/False card */
+.quick-tf-question {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.quick-tf-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.tf-btn {
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tf-btn:hover {
+  border-color: var(--primary);
+}
+
+.tf-btn.picked-correct {
+  background-color: var(--tint);
+  border-color: var(--primary);
+  color: var(--deep);
+}
+
+.tf-btn.picked-wrong {
+  background-color: var(--risk-tint);
+  border-color: var(--risk);
+  color: var(--risk);
+}
+
+.quick-tf-feedback {
+  margin: 12px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--muted);
+  min-height: 18px;
+}
+
+.quick-tf-feedback.correct {
+  color: var(--deep);
+}
+
+.quick-tf-feedback.wrong {
+  color: var(--risk);
+}
+
+.tf-next-link {
+  margin-top: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------- Mobile / Tablet Responsive ---------- */
+@media (max-width: 900px) {
+  .lz-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lz-page {
+    padding: 24px 18px;
+  }
+
+  footer {
+    padding: 16px 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  .lz-heading h1 {
+    font-size: 1.8rem;
+  }
+
+  .quiz-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

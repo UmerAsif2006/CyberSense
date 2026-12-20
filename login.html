@@ -18,8 +18,8 @@
             <ul id="list">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="categories.html">Categories</a></li>
-                <li><a href="safetychecker.html">Safety Checker</a></li>
-                <li><a href="#Learning Zone">Learning Zone</a></li>
+                <li><a href="check.html">Safety Checker</a></li>
+                <li><a href="learningzone.html">Learning Zone</a></li>
                 <li><a href="report.html">Report</a></li>
             </ul>
             <button id="loginbutton"><a href="login.html">Login/Signup</a></button>
@@ -29,24 +29,24 @@
         <h1>Log in to CyberSense</h1>
         <div class="text">Sign in to track your quiz score and keep learning</div>
         <div id="formbox">
-            <form action="/submit">
+            <form>
                 <div class="formitems">
                     <label for="email">Email</label><br>
-                    <input type="email" required id="email" placeholder="Enter your email">
+                    <input type="email"  id="email" placeholder="Enter your email">
                 </div>
                 <div class="formitems">
-                    <label for="password">Pasword</label><br>
-                    <input type="password" required id="password" placeholder="Enter your password">
+                    <label for="password">Password</label><br>
+                    <input type="password"  id="password" placeholder="Enter your password">
                 </div>
                 <div id="form_element">
                 <span>
-                    <input type="checkbox"id="check">
+                    <input type="checkbox" id="check">
                     <label for="check">Remember me</label>
                 </span>
                 <span>Forgot Password?</span>
                 </div>
                 <br>
-                <button id="loginbutton1">Login in</button>
+                <button id="loginbutton1" type="button" onclick="checkLogin()">Login in</button>
             </form>
         </div>
         <div class="text">New to CyberSense?<a href="signup.html"> Create an account</a></div>
@@ -54,5 +54,6 @@
     <footer>
         <div>CyberSense -Application of ICT Lab (CS1B1L).Educational demon:no real accounts,scans or reports</div>
     </footer>
+    <script src="login.js"></script>
 </body>
 </html>

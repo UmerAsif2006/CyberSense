@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberSense - Safety Checker</title>
+  <link rel="stylesheet" href="check.css">
+  <link rel="stylesheet"href="common.css">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+</head>
+<body>
+
+  <header>
+            <nav>
+            <div  class="brand"style="color:#342A5C;">
+                <img src="favicon.svg" alt="CyberSense logo" class="logo">
+                <b>CyberSense</b>
+            </div> 
+            <ul id="list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="check.html">Safety Checker</a></li>
+                <li><a href="learningzone.html">Learning Zone</a></li>
+                <li><a href="report.html">Report</a></li>
+            </ul>
+            <button id="loginbutton"><a href="login.html">Login/Signup</a></button>
+            </nav>
+        </header>
+
+  <!-- ========== MAIN ========== -->
+  <main class="container">
+    <h1>Safety Checker</h1>
+    <p class="subtitle">Pick a fictional message, answer the red-flag questions, then see the warning signs and advice.</p>
+
+    <div class="columns">
+
+      <!-- ===== LEFT CARD ===== -->
+      <section class="card left">
+
+        <h2><span class="step">1</span> Choose a message</h2>
+
+        <!-- Message 1 -->
+        <label class="message">
+          <input type="radio" name="message" value="Free laptop giveaway" checked>
+          <span class="icon">🎁</span>
+          <span class="message-text">
+            <span class="message-top">
+              <b>Free laptop giveaway</b>
+              <small>From: UniRewards Team</small>
+            </span>
+            <span class="message-body">Congratulations! You won a free laptop. Verify your university login within 10 minutes to claim it.</span>
+          </span>
+        </label>
+
+        <!-- Message 2 -->
+        <label class="message">
+          <input type="radio" name="message" value="Library fine reminder">
+          <span class="icon">💳</span>
+          <span class="message-text">
+            <span class="message-top">
+              <b>Library fine reminder</b>
+              <small>From: Library Services</small>
+            </span>
+            <span class="message-body">A small fine is due on 15 Dec. Pay at the front desk or on the university portal.</span>
+          </span>
+        </label>
+
+        <!-- Message 3 -->
+        <label class="message">
+          <input type="radio" name="message" value="Remote internship offer">
+          <span class="icon">💼</span>
+          <span class="message-text">
+            <span class="message-top">
+              <b>Remote internship offer</b>
+              <small>From: Global Careers</small>
+            </span>
+            <span class="message-body">Earn $500/week from home. Send a small registration fee to start today.</span>
+          </span>
+        </label>
+
+        <h2><span class="step">2</span> Answer the red-flag questions</h2>
+
+        <!-- Question 1 -->
+        <div class="question">
+          <p>Does it create urgency or a deadline?</p>
+          <div class="answers">
+            <input type="radio" name="q1" id="q1yes" value="yes">
+            <label for="q1yes">Yes</label>
+            <input type="radio" name="q1" id="q1no" value="no">
+            <label for="q1no">No</label>
+          </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question">
+          <p>Does it ask for your password or login?</p>
+          <div class="answers">
+            <input type="radio" name="q2" id="q2yes" value="yes">
+            <label for="q2yes">Yes</label>
+            <input type="radio" name="q2" id="q2no" value="no">
+            <label for="q2no">No</label>
+          </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question">
+          <p>Does it promise something too good to be true?</p>
+          <div class="answers">
+            <input type="radio" name="q3" id="q3yes" value="yes">
+            <label for="q3yes">Yes</label>
+            <input type="radio" name="q3" id="q3no" value="no">
+            <label for="q3no">No</label>
+          </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question">
+          <p>Is the sender or link unfamiliar?</p>
+          <div class="answers">
+            <input type="radio" name="q4" id="q4yes" value="yes">
+            <label for="q4yes">Yes</label>
+            <input type="radio" name="q4" id="q4no" value="no">
+            <label for="q4no">No</label>
+          </div>
+        </div>
+
+        <button class="check-btn" onclick="checkMessage()">Check message →</button>
+      </section>
+
+      <!-- ===== RIGHT CARD ===== -->
+      <section class="card right">
+        <h2><span class="step">3</span> Result</h2>
+
+        <!-- JavaScript fills this area -->
+        <div id="result">
+          <p class="empty-text">Choose a message, answer the 4 questions, then press "Check message".</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+        <div>CyberSense -Application of ICT Lab (CS1B1L).Educational demon:no real accounts,scans or reports</div>
+    </footer>
+
+  <script src="check.js"></script>
+</body>
+</html>

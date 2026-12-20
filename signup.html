@@ -19,8 +19,8 @@
         <ul id="list">
             <li><a href="index.html">Home</a></li>
             <li><a href="categories.html">Categories</a></li>
-            <li><a href="safetychecker.html">Safety Checker</a></li>
-            <li><a href="#Learning Zone">Learning Zone</a></li>
+            <li><a href="check.html">Safety Checker</a></li>
+            <li><a href="learningzone.html">Learning Zone</a></li>
             <li><a href="report.html">Report</a></li>
         </ul>
         <button id="loginbutton"><a href="login.html">Login/Signup</a></button>
@@ -32,7 +32,7 @@
      <div class="text">Save your quiz scores and keep learning</div>
      <br>
      <div id="FORMBOX">
-        <form action="/submit" id="form">
+        <form  id="form">
         <div class="formbox">
             <label for="FullName">Full name</label>
             <br>
@@ -63,7 +63,8 @@
         <label for="checkbox" >I understand this is an educational demo</label>
         </div>
         <br>
-        <button id="submitbutton">Create account</button>
+        
+        <button type="button" id="submitbutton" onclick="checkSignup()">Create account</button>
     
     </form>
     </div>
@@ -72,5 +73,6 @@
 <footer>
     <div>CyberSense -Application of ICT Lab (CS1B1L).Educational demon:no real accounts,scans or reports</div>
 </footer>
+<script src="signup.js"></script>
 </body>
 </html>

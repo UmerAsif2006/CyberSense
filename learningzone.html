@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Zone | CyberSense</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="learningzone.css">
+</head>
+<body>
+
+    <!-- Shared Header -->
+    <header>
+        <nav>
+            <div class="brand" style="color:#342A5C;">
+                <img src="favicon.svg" alt="CyberSense logo" class="logo">
+                <b>CyberSense</b>
+            </div>
+            <ul id="list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="check.html">Safety Checker</a></li>
+                <li><a href="learningzone.html" class="active-nav">Learning Zone</a></li>
+                <li><a href="report.html">Report</a></li>
+            </ul>
+            <button id="loginbutton"><a href="login.html">Login/Signup</a></button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="lz-page">
+
+        <div class="lz-heading">
+            <h1>Learning Zone</h1>
+            <p class="lz-subtitle">Short quizzes with instant feedback. Pick a topic to begin.</p>
+        </div>
+
+        <!-- 5 Topic Buttons (written directly in HTML so it is easy to read) -->
+        <div class="quiz-tabs">
+            <button id="tab-phishing" class="tab-btn active" onclick="startQuiz('phishing')">Phishing Basics</button>
+            <button id="tab-password" class="tab-btn" onclick="startQuiz('password')">Password Power</button>
+            <button id="tab-scams" class="tab-btn" onclick="startQuiz('scams')">Scam Spotter</button>
+            <button id="tab-social" class="tab-btn" onclick="startQuiz('social')">Social Media</button>
+            <button id="tab-truefalse" class="tab-btn" onclick="startQuiz('truefalse')">True / False</button>
+        </div>
+
+        <!-- Quiz Card -->
+        <section class="lz-card quiz-card">
+            <div class="quiz-top-row">
+                <span id="question-counter" class="quiz-counter">Question 1 of 5</span>  <!-- span is an HTML element used to group
+                                                                                         a small piece of text or content inside a line.-->
+                <span id="score-display" class="quiz-score">Score: 0</span>
+            </div>
+
+            <!-- Filled by learningzone.js -->
+            <div id="quiz-box"></div>
+        </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer>
+        <div>CyberSense &mdash; Applications of ICT Lab (CS181L). Educational demo: no real accounts, scans or reports.</div>
+    </footer>
+
+    <!-- Load quiz data first, then the simple quiz script -->
+    <script src="data.js"></script>
+    <script src="learningzone.js"></script>
+</body>
+</html>
