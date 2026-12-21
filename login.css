@@ -46,4 +46,19 @@ margin-top:10px;
     border:1px solid #ccc;
 
 }
-
+@media (max-width: 600px){
+    form{
+        width: 100%;
+        max-width: 350px;
+        box-sizing: border-box;
+        padding: 20px;
+    }
+    .formitems input{
+        width: 100%;
+        box-sizing: border-box;
+    }
+    #form_element{
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}

@@ -14,3 +14,12 @@
     color: white;
     text-decoration: none;
 }
+@media (max-width: 600px){
+    #topic-box{
+        padding: 15px;
+    }
+    .back{
+        display: block;
+        text-align: center;
+    }
+}

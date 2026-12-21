@@ -81,3 +81,17 @@ select, textarea{
     border-radius: 50%;
     height: fit-content;
 }
+@media (max-width: 900px){
+    .report-layout{
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 600px){
+    .box{
+        padding: 15px;
+    }
+    .title-row{
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}

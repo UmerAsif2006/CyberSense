@@ -51,3 +51,30 @@ footer{
     width: 32px;
     height: 32px;
 }
+@media (max-width: 900px){
+    nav{
+        flex-wrap: wrap;
+    }
+    #list{
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        padding: 0;
+        margin: 8px 0;
+    }
+}
+@media (max-width: 600px){
+    nav{
+        flex-direction: column;
+    }
+    .brand{
+        font-size: 1.3rem;
+    }
+    #list{
+        gap: 8px 14px;
+    }
+    footer{
+        margin-top: 60px;
+        font-size: 14px;
+    }
+}
